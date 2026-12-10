@@ -36,6 +36,25 @@ const ModalDetalleMenu = ({ menu, onCerrar }) => {
             <h2 id="titulo-detalle-menu" className="font-display text-2xl text-cream">{menu.nombre}</h2>
           </div>
           <p className="text-sm leading-relaxed text-muted">{menu.detalle}</p>
+          {menu.etiquetas?.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5" aria-label="Etiquetas del plato">
+              {menu.etiquetas.map((etiqueta) => (
+                <li key={etiqueta} className="rounded-full bg-white/5 px-2.5 py-0.5 text-xs text-cream/85">{etiqueta}</li>
+              ))}
+            </ul>
+          )}
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-cream">Ingredientes</h3>
+            {menu.ingredientes?.length > 0 ? (
+              <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted">
+                {menu.ingredientes.map((ingrediente) => (
+                  <li key={ingrediente} className="before:mr-2 before:text-ember before:content-['•']">{ingrediente}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-muted">Consultá los ingredientes con nuestro personal.</p>
+            )}
+          </div>
           <p className="text-2xl font-bold text-gold">{formatoMoneda(menu.precio)}</p>
         </div>
       </div>
