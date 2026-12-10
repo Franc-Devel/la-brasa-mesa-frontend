@@ -5,6 +5,7 @@ import ProtectorAdmin from "./components/routes/ProtectorAdmin";
 import ProtectorAutenticado from "./components/routes/ProtectorAutenticado";
 import Login from "./components/pages/Login";
 import HeroRestaurante from "./components/pages/menu/HeroRestaurante";
+import Nosotros from "./components/pages/Nosotros";
 import Error404 from "./components/pages/Error404";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { PedidoProvider } from "./context/PedidoContext";
@@ -32,7 +33,7 @@ const Rutas = () => {
         <Route path="/registro" element={<Proximamente titulo="Registro" />} />
         <Route path="/verificar" element={<Proximamente titulo="Verificar cuenta" />} />
         <Route path="/pedidos" element={<Proximamente titulo="Mi pedido" />} />
-        <Route path="/nosotros" element={<Proximamente titulo="Nosotros" />} />
+        <Route path="/nosotros" element={<Nosotros />} />
         <Route path="/contacto" element={<Proximamente titulo="Contacto" />} />
         <Route path="/404" element={<Error404 />} />
         <Route element={<ProtectorAutenticado />}>
