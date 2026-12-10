@@ -13,6 +13,7 @@ import Contacto from "./components/pages/Contacto";
 import Home from "./components/pages/Home";
 import Nosotros from "./components/pages/Nosotros";
 import Error404 from "./components/pages/Error404";
+import FormularioMenu from "./components/pages/admin/FormularioMenu";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { PedidoProvider } from "./context/PedidoContext";
 
@@ -53,8 +54,8 @@ const Rutas = () => {
           </Route>
           <Route path="/administrador" element={<ProtectorAdmin />}>
             <Route index element={<Proximamente titulo="Panel de administración" />} />
-            <Route path="menus/crear" element={<Proximamente titulo="Nuevo plato" />} />
-            <Route path="menus/editar/:id" element={<Proximamente titulo="Editar plato" />} />
+            <Route path="menus/crear" element={<FormularioMenu key="crear" />} />
+            <Route path="menus/editar/:id" element={<FormularioMenu key="editar" />} />
           </Route>
           <Route path="/admin" element={<Navigate to="/administrador" replace />} />
           <Route path="*" element={<Error404 />} />
