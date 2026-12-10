@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Swal from "sweetalert2";
-import { Plus, Search, UtensilsCrossed } from "lucide-react";
-import { cambiarEstadoMenuAPI } from "../../../helpers/queries";
+import { Pencil, Plus, Search, Trash2, UtensilsCrossed } from "lucide-react";
+import { borrarMenuAPI, cambiarEstadoMenuAPI } from "../../../helpers/queries";
 import { FALLBACK_PLATO, formatoMoneda, SWAL_BISTRO } from "../../../helpers/formato";
 
 const normalizar = (texto = "") => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -26,6 +26,31 @@ const TabMenusAdmin = ({ menus = [], setMenus }) => {
       reemplazar(datos.menu);
     } catch (error) {
       Swal.fire({ ...SWAL_BISTRO, icon: "error", title: "No se pudo actualizar", text: error.message || "Intentá nuevamente." });
+    } finally {
+      setProcesando(null);
+    }
+  };
+
+  const borrar = async (menu) => {
+    const { isConfirmed } = await Swal.fire({
+      ...SWAL_BISTRO,
+      icon: "warning",
+      title: `¿Eliminar "${menu.nombre}"?`,
+      text: "El plato se borra de la carta y no se puede deshacer.",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+    });
+    if (!isConfirmed) return;
+    setProcesando(menu._id);
+    try {
+      const respuesta = await borrarMenuAPI(menu._id);
+      const datos = await respuesta.json();
+      if (!respuesta.ok) throw new Error(datos.mensaje);
+      setMenus((previos) => previos.filter((m) => m._id !== menu._id));
+      Swal.fire({ ...SWAL_BISTRO, icon: "success", title: datos.mensaje, timer: 1600, showConfirmButton: false });
+    } catch (error) {
+      Swal.fire({ ...SWAL_BISTRO, icon: "error", title: "No se pudo eliminar", text: error.message || "Intentá nuevamente." });
     } finally {
       setProcesando(null);
     }
@@ -78,6 +103,14 @@ const TabMenusAdmin = ({ menus = [], setMenus }) => {
               >
                 {menu.estado === "disponible" ? "Disponible" : "No disponible"}
               </button>
+              <div className="flex gap-2">
+                <Link to={`/administrador/menus/editar/${menu._id}`} aria-label={`Editar ${menu.nombre}`} className="btn-outline-warm flex-1 px-3 py-2 sm:flex-none">
+                  <Pencil className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <button type="button" onClick={() => borrar(menu)} disabled={procesando === menu._id} aria-label={`Eliminar ${menu.nombre}`} className="flex flex-1 items-center justify-center rounded-lg border border-red-400/40 px-3 py-2 text-red-300 hover:bg-red-500/10 disabled:opacity-50 sm:flex-none">
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </li>
           ))}
         </ul>
