@@ -4,6 +4,7 @@ import ScrollToTop from "./components/common/ScrollToTop";
 import ProtectorAdmin from "./components/routes/ProtectorAdmin";
 import ProtectorAutenticado from "./components/routes/ProtectorAutenticado";
 import Login from "./components/pages/Login";
+import HeroRestaurante from "./components/pages/menu/HeroRestaurante";
 import Error404 from "./components/pages/Error404";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { PedidoProvider } from "./context/PedidoContext";
@@ -26,7 +27,7 @@ const Rutas = () => {
   return (
     <main className="min-h-screen">
       <Routes>
-        <Route path="/" element={<Proximamente titulo="Nuestra carta" />} />
+        <Route path="/" element={<HeroRestaurante />} />
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Proximamente titulo="Registro" />} />
         <Route path="/verificar" element={<Proximamente titulo="Verificar cuenta" />} />
