@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import Swal from "sweetalert2";
-import { Plus, Tags } from "lucide-react";
-import { crearCategoriaAPI } from "../../../helpers/queries";
+import { Plus, Power, Tags } from "lucide-react";
+import { cambiarEstadoCategoriaAPI, crearCategoriaAPI } from "../../../helpers/queries";
 import { SWAL_BISTRO } from "../../../helpers/formato";
 
 const TabCategoriasAdmin = ({ categorias = [], setCategorias }) => {
@@ -22,6 +22,28 @@ const TabCategoriasAdmin = ({ categorias = [], setCategorias }) => {
       Swal.fire({ ...SWAL_BISTRO, icon: "success", title: datos.mensaje, timer: 1600, showConfirmButton: false });
     } catch (error) {
       Swal.fire({ ...SWAL_BISTRO, icon: "error", title: "No se pudo crear", text: error.message || "Intentá nuevamente." });
+    }
+  };
+
+  const alternarEstado = async (categoria) => {
+    const estado = categoria.estado === "activa" ? "inactiva" : "activa";
+    const { isConfirmed } = await Swal.fire({
+      ...SWAL_BISTRO,
+      icon: "question",
+      title: `¿Marcar "${categoria.nombre}" como ${estado}?`,
+      text: estado === "inactiva" ? "Dejará de aparecer en los filtros de la carta." : "Volverá a aparecer en los filtros de la carta.",
+      showCancelButton: true,
+      confirmButtonText: "Sí, cambiar",
+      cancelButtonText: "Cancelar",
+    });
+    if (!isConfirmed) return;
+    try {
+      const respuesta = await cambiarEstadoCategoriaAPI(categoria._id, estado);
+      const datos = await respuesta.json();
+      if (!respuesta.ok) throw new Error(datos.mensaje);
+      setCategorias((previas) => previas.map((c) => (c._id === categoria._id ? datos.categoria : c)));
+    } catch (error) {
+      Swal.fire({ ...SWAL_BISTRO, icon: "error", title: "No se pudo actualizar", text: error.message || "Intentá nuevamente." });
     }
   };
 
@@ -57,11 +79,16 @@ const TabCategoriasAdmin = ({ categorias = [], setCategorias }) => {
           {categorias.map((categoria) => {
             const activa = categoria.estado === "activa";
             return (
-              <li key={categoria._id} className={`bistro-card flex items-center justify-between gap-3 p-4 ${activa ? "" : "opacity-60"}`}>
-                <span className="break-words font-medium text-cream">{categoria.nombre}</span>
-                <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${activa ? "bg-emerald-500/15 text-emerald-300" : "bg-white/10 text-muted"}`}>
-                  {activa ? "Activa" : "Inactiva"}
-                </span>
+              <li key={categoria._id} className="bistro-card flex items-center justify-between gap-3 p-4">
+                <span className={`break-words font-medium ${activa ? "text-cream" : "text-muted line-through"}`}>{categoria.nombre}</span>
+                <button
+                  type="button"
+                  onClick={() => alternarEstado(categoria)}
+                  aria-label={`${activa ? "Inactivar" : "Activar"} ${categoria.nombre}`}
+                  className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${activa ? "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25" : "bg-white/10 text-muted hover:bg-white/20"}`}
+                >
+                  <Power className="h-3.5 w-3.5" aria-hidden="true" /> {activa ? "Activa" : "Inactiva"}
+                </button>
               </li>
             );
           })}
