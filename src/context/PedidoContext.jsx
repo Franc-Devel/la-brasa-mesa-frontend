@@ -43,7 +43,7 @@ export const PedidoProvider = ({ children }) => {
     actualizarSeleccion((items) =>
       items.some((item) => item._id === menu._id)
         ? items.map((item) => (item._id === menu._id ? { ...item, cantidad: Math.min(item.cantidad + 1, MAX_UNIDADES) } : item))
-        : [...items, { _id: menu._id, nombre: menu.nombre, precio: menu.precio, imagen: menu.imagen, cantidad: 1 }],
+        : [...items, { _id: menu._id, nombre: menu.nombre, precio: menu.precio, imagen: menu.imagen, categoria: menu.categoria, cantidad: 1 }],
     );
     return { ok: true };
   };
