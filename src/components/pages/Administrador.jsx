@@ -7,6 +7,7 @@ import EstadisticasAdmin from "./admin/EstadisticasAdmin";
 import TabCategoriasAdmin from "./admin/TabCategoriasAdmin";
 import TabMenusAdmin from "./admin/TabMenusAdmin";
 import TabPedidosAdmin from "./admin/TabPedidosAdmin";
+import TabUsuariosAdmin from "./admin/TabUsuariosAdmin";
 
 const PESTANAS = [
   { id: "pedidos", texto: "Pedidos", icono: ClipboardList },
@@ -110,7 +111,7 @@ const Administrador = () => {
             {pestana === "pedidos" && <TabPedidosAdmin pedidos={pedidos} setPedidos={setPedidos} />}
             {pestana === "menus" && <TabMenusAdmin menus={menus} setMenus={setMenus} />}
             {pestana === "categorias" && <TabCategoriasAdmin categorias={categorias} setCategorias={setCategorias} />}
-            {pestana === "usuarios" && <p className="bistro-card p-6 text-center text-muted">La gestión de usuarios estará disponible próximamente.</p>}
+            {pestana === "usuarios" && <TabUsuariosAdmin usuarios={usuarios} setUsuarios={setUsuarios} />}
           </div>
         </>
       )}
