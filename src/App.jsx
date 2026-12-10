@@ -10,7 +10,7 @@ import Registro from "./components/pages/Registro";
 import VerificarCuenta from "./components/pages/VerificarCuenta";
 import Cuenta from "./components/pages/Cuenta";
 import Contacto from "./components/pages/Contacto";
-import HeroRestaurante from "./components/pages/menu/HeroRestaurante";
+import Home from "./components/pages/Home";
 import Nosotros from "./components/pages/Nosotros";
 import Error404 from "./components/pages/Error404";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -36,7 +36,7 @@ const Rutas = () => {
       <Menu />
       <main className="min-h-screen">
         <Routes>
-          <Route path="/" element={<HeroRestaurante />} />
+          <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/verificar" element={<VerificarCuenta />} />
