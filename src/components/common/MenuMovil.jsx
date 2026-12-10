@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronRight, Menu as IconoMenu, ShoppingBag, X } from "lucide-react";
@@ -15,6 +15,13 @@ const MenuMovil = () => {
   const { pathname } = useLocation();
   const [abierto, setAbierto] = useState(false);
   const cerrar = () => setAbierto(false);
+
+  useEffect(() => {
+    if (!abierto) return;
+    const cerrarConEscape = (e) => e.key === "Escape" && setAbierto(false);
+    window.addEventListener("keydown", cerrarConEscape);
+    return () => window.removeEventListener("keydown", cerrarConEscape);
+  }, [abierto]);
 
   const enlaces = [
     { to: "/", texto: "Carta", end: true },
