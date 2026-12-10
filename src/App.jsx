@@ -11,6 +11,7 @@ import VerificarCuenta from "./components/pages/VerificarCuenta";
 import Cuenta from "./components/pages/Cuenta";
 import Contacto from "./components/pages/Contacto";
 import Home from "./components/pages/Home";
+import Administrador from "./components/pages/Administrador";
 import Nosotros from "./components/pages/Nosotros";
 import Pedidos from "./components/pages/Pedidos";
 import Error404 from "./components/pages/Error404";
@@ -54,7 +55,7 @@ const Rutas = () => {
             <Route path="/pago/resultado/:estado" element={<Proximamente titulo="Resultado del pago" />} />
           </Route>
           <Route path="/administrador" element={<ProtectorAdmin />}>
-            <Route index element={<Proximamente titulo="Panel de administración" />} />
+            <Route index element={<Administrador />} />
             <Route path="menus/crear" element={<FormularioMenu key="crear" />} />
             <Route path="menus/editar/:id" element={<FormularioMenu key="editar" />} />
           </Route>
