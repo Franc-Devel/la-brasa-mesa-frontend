@@ -4,6 +4,7 @@ import ScrollToTop from "./components/common/ScrollToTop";
 import ProtectorAdmin from "./components/routes/ProtectorAdmin";
 import ProtectorAutenticado from "./components/routes/ProtectorAutenticado";
 import Login from "./components/pages/Login";
+import VerificarCuenta from "./components/pages/VerificarCuenta";
 import Error404 from "./components/pages/Error404";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { PedidoProvider } from "./context/PedidoContext";
@@ -29,7 +30,7 @@ const Rutas = () => {
         <Route path="/" element={<Proximamente titulo="Nuestra carta" />} />
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Proximamente titulo="Registro" />} />
-        <Route path="/verificar" element={<Proximamente titulo="Verificar cuenta" />} />
+        <Route path="/verificar" element={<VerificarCuenta />} />
         <Route path="/pedidos" element={<Proximamente titulo="Mi pedido" />} />
         <Route path="/nosotros" element={<Proximamente titulo="Nosotros" />} />
         <Route path="/contacto" element={<Proximamente titulo="Contacto" />} />
