@@ -8,6 +8,7 @@ import Login from "./components/pages/Login";
 import Registro from "./components/pages/Registro";
 import VerificarCuenta from "./components/pages/VerificarCuenta";
 import Cuenta from "./components/pages/Cuenta";
+import Contacto from "./components/pages/Contacto";
 import HeroRestaurante from "./components/pages/menu/HeroRestaurante";
 import Nosotros from "./components/pages/Nosotros";
 import Error404 from "./components/pages/Error404";
@@ -40,7 +41,7 @@ const Rutas = () => {
           <Route path="/verificar" element={<VerificarCuenta />} />
           <Route path="/pedidos" element={<Proximamente titulo="Mi pedido" />} />
           <Route path="/nosotros" element={<Nosotros />} />
-          <Route path="/contacto" element={<Proximamente titulo="Contacto" />} />
+          <Route path="/contacto" element={<Contacto />} />
           <Route path="/404" element={<Error404 />} />
           <Route element={<ProtectorAutenticado />}>
             <Route path="/cuenta" element={<Cuenta />} />
