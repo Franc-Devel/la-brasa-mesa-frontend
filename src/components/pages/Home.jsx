@@ -1,10 +1,15 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import Swal from "sweetalert2";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { listarCategoriasAPI, listarMenusAPI } from "../../helpers/queries";
 import { usePedido } from "../../context/PedidoContext";
+import { SWAL_BISTRO } from "../../helpers/formato";
 import HeroRestaurante from "./menu/HeroRestaurante";
 import FiltrosCarta, { FILTROS_INICIALES } from "./menu/FiltrosCarta";
 import CardMenu from "./menu/CardMenu";
+import ModalDetalleMenu from "./menu/ModalDetalleMenu";
+
+const toast = Swal.mixin({ ...SWAL_BISTRO, toast: true, position: "bottom-end", timer: 1800, showConfirmButton: false, timerProgressBar: true });
 
 const Home = () => {
   const { agregarMenu } = usePedido();
@@ -14,6 +19,8 @@ const Home = () => {
   const [resultado, setResultado] = useState({ menus: [], cantidadMenus: 0, totalPaginas: 1 });
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  const [detalle, setDetalle] = useState(null);
+  const cerrarDetalle = useCallback(() => setDetalle(null), []);
 
   useEffect(() => {
     listarCategoriasAPI()
@@ -51,6 +58,12 @@ const Home = () => {
     setPagina(1);
   };
 
+  const agregar = (menu) => {
+    agregarMenu(menu);
+    setDetalle(null);
+    toast.fire({ icon: "success", title: `${menu.nombre} agregado a tu pedido` });
+  };
+
   const irAPagina = (nueva) => {
     setCargando(true);
     setPagina(nueva);
@@ -77,7 +90,7 @@ const Home = () => {
           <p className="bistro-card mt-6 p-6 text-center text-muted">No encontramos platos con esos filtros. Probá restablecerlos.</p>
         ) : (
           <div className={`mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${cargando ? "opacity-60" : ""}`}>
-            {resultado.menus.map((menu) => <CardMenu key={menu._id} menu={menu} onAgregar={agregarMenu} />)}
+            {resultado.menus.map((menu) => <CardMenu key={menu._id} menu={menu} onAgregar={agregar} onDetalle={setDetalle} />)}
           </div>
         )}
 
@@ -93,6 +106,7 @@ const Home = () => {
           </nav>
         )}
       </section>
+      <ModalDetalleMenu menu={detalle} onCerrar={cerrarDetalle} onAgregar={agregar} />
     </>
   );
 };
