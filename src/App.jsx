@@ -12,6 +12,7 @@ import Cuenta from "./components/pages/Cuenta";
 import Contacto from "./components/pages/Contacto";
 import Home from "./components/pages/Home";
 import Nosotros from "./components/pages/Nosotros";
+import Pedidos from "./components/pages/Pedidos";
 import Error404 from "./components/pages/Error404";
 import FormularioMenu from "./components/pages/admin/FormularioMenu";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -41,7 +42,7 @@ const Rutas = () => {
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/verificar" element={<VerificarCuenta />} />
-          <Route path="/pedidos" element={<Proximamente titulo="Mi pedido" />} />
+          <Route path="/pedidos" element={<Pedidos />} />
           <Route path="/nosotros" element={<Nosotros />} />
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/404" element={<Error404 />} />

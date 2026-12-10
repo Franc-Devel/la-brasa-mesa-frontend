@@ -12,7 +12,7 @@ import HistorialPedidos from "./pedidos/HistorialPedidos";
 const MAX_NOTAS = 300;
 
 const Pedidos = () => {
-  const { usuarioLogueado, estaAutenticado, esAdmin } = useAuth();
+  const { usuarioLogueado, setUsuarioLogueado, estaAutenticado, esAdmin } = useAuth();
   const { seleccion, mesa, setMesa, costoTotal, agregarMenu, restarMenu, quitarMenu, limpiarSeleccion } = usePedido();
   const [notas, setNotas] = useState("");
   const [errorMesa, setErrorMesa] = useState("");
@@ -47,6 +47,7 @@ const Pedidos = () => {
       if (!respuesta.ok) throw new Error(datos.mensaje);
       limpiarSeleccion();
       setNotas("");
+      setUsuarioLogueado((previo) => ({ ...previo, cantidadPedidos: (previo.cantidadPedidos || 0) + 1 }));
       setHistorial((previo) => ({ pedidos: [datos.pedido, ...previo.pedidos], cargando: false, error: "" }));
       Swal.fire({ ...SWAL_BISTRO, icon: "success", title: "¡Pedido enviado!", text: "Ya está en la cocina. Podés ver su estado más abajo." });
     } catch (error) {
