@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Swal from "sweetalert2";
-import { ArrowLeft, Save } from "lucide-react";
-import { crearMenuAPI, listarCategoriasAPI } from "../../../helpers/queries";
+import { ArrowLeft, Loader2, Save } from "lucide-react";
+import { crearMenuAPI, editarMenuAPI, listarCategoriasAPI, obtenerMenuPorIdAPI } from "../../../helpers/queries";
 import { ETIQUETAS_MENU } from "../../../helpers/validaciones";
 import { SWAL_BISTRO } from "../../../helpers/formato";
 import SeccionImagenMenu from "./SeccionImagenMenu";
@@ -11,13 +11,17 @@ import SeccionImagenMenu from "./SeccionImagenMenu";
 const MensajeError = ({ campo }) => (campo ? <p role="alert" className="mt-1 text-sm text-red-400">{campo.message}</p> : null);
 
 const FormularioMenu = () => {
+  const { id } = useParams();
   const navigate = useNavigate();
   const [categorias, setCategorias] = useState([]);
+  const [imagenActual, setImagenActual] = useState("");
+  const [cargando, setCargando] = useState(Boolean(id));
   const {
     register,
     control,
     handleSubmit,
     setError,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({ defaultValues: { estado: "disponible", etiquetas: [] } });
 
@@ -28,13 +32,30 @@ const FormularioMenu = () => {
       .catch(() => setCategorias([]));
   }, []);
 
+  useEffect(() => {
+    if (!id) return;
+    obtenerMenuPorIdAPI(id)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((menu) => {
+        ["nombre", "precio", "estado", "categoria", "detalle", "etiquetas"].forEach((campo) => setValue(campo, menu[campo]));
+        setValue("ingredientes", (menu.ingredientes ?? []).join(", "));
+        setImagenActual(menu.imagen);
+      })
+      .catch(async () => {
+        await Swal.fire({ ...SWAL_BISTRO, icon: "error", title: "No encontramos ese plato" });
+        navigate("/administrador", { replace: true });
+      })
+      .finally(() => setCargando(false));
+  }, [id, setValue, navigate]);
+
   const guardar = async (datos) => {
-    if (!datos.imagenArchivo?.[0] && !datos.imagenUrl?.trim()) {
+    if (!id && !datos.imagenArchivo?.[0] && !datos.imagenUrl?.trim()) {
       setError("imagenUrl", { message: "Subí una imagen o pegá una URL" });
       return;
     }
     try {
-      const respuesta = await crearMenuAPI({ ...datos, etiquetas: Array.isArray(datos.etiquetas) ? datos.etiquetas : [] });
+      const menu = { ...datos, etiquetas: Array.isArray(datos.etiquetas) ? datos.etiquetas : [] };
+      const respuesta = await (id ? editarMenuAPI(id, menu) : crearMenuAPI(menu));
       const cuerpo = await respuesta.json();
       if (!respuesta.ok) throw new Error(cuerpo.mensaje);
       await Swal.fire({ ...SWAL_BISTRO, icon: "success", title: cuerpo.mensaje, timer: 1500, showConfirmButton: false });
@@ -44,12 +65,19 @@ const FormularioMenu = () => {
     }
   };
 
+  if (cargando)
+    return (
+      <div role="status" className="flex justify-center py-24 text-gold">
+        <Loader2 className="h-8 w-8 animate-spin" aria-label="Cargando plato" />
+      </div>
+    );
+
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
       <Link to="/administrador" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-cream">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Volver al panel
       </Link>
-      <h1 className="mt-3 font-display text-3xl font-bold text-cream">Nuevo plato</h1>
+      <h1 className="mt-3 font-display text-3xl font-bold text-cream">{id ? "Editar plato" : "Nuevo plato"}</h1>
 
       <form onSubmit={handleSubmit(guardar)} noValidate className="bistro-card mt-6 grid gap-6 p-5 md:grid-cols-2">
         <div className="space-y-4">
@@ -134,7 +162,7 @@ const FormularioMenu = () => {
         </div>
 
         <div className="flex flex-col gap-4">
-          <SeccionImagenMenu register={register} control={control} errors={errors} />
+          <SeccionImagenMenu register={register} control={control} errors={errors} imagenActual={imagenActual} />
           <button type="submit" disabled={isSubmitting} className="btn-ember mt-auto disabled:opacity-60">
             <Save className="h-4 w-4" aria-hidden="true" /> {isSubmitting ? "Guardando..." : "Guardar plato"}
           </button>
