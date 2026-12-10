@@ -1,8 +1,11 @@
-import { X } from "lucide-react";
+import { Plus, X } from "lucide-react";
+import { useAuth } from "../../../context/AuthContext";
 import { FALLBACK_PLATO, formatoMoneda } from "../../../helpers/formato";
 
-const ModalDetalleMenu = ({ menu, onCerrar }) => {
+const ModalDetalleMenu = ({ menu, onCerrar, onAgregar }) => {
+  const { esAdmin } = useAuth();
   if (!menu) return null;
+  const disponible = menu.estado === "disponible";
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-4" onClick={onCerrar}>
@@ -55,7 +58,14 @@ const ModalDetalleMenu = ({ menu, onCerrar }) => {
               <p className="mt-2 text-sm text-muted">Consultá los ingredientes con nuestro personal.</p>
             )}
           </div>
-          <p className="text-2xl font-bold text-gold">{formatoMoneda(menu.precio)}</p>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <p className="text-2xl font-bold text-gold">{formatoMoneda(menu.precio)}</p>
+            {!esAdmin && (
+              <button type="button" onClick={() => onAgregar(menu)} disabled={!disponible} className="btn-ember disabled:cursor-not-allowed disabled:opacity-50">
+                <Plus className="h-4 w-4" aria-hidden="true" /> {disponible ? "Agregar al pedido" : "No disponible"}
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
