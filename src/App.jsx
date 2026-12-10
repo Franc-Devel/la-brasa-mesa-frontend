@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import ScrollToTop from "./components/common/ScrollToTop";
+import Footer from "./components/common/Footer";
 import Menu from "./components/common/Menu";
 import ProtectorAdmin from "./components/routes/ProtectorAdmin";
 import ProtectorAutenticado from "./components/routes/ProtectorAutenticado";
@@ -59,6 +60,7 @@ const Rutas = () => {
           <Route path="*" element={<Error404 />} />
         </Routes>
       </main>
+      <Footer />
     </>
   );
 };
