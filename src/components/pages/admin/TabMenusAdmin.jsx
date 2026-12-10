@@ -1,16 +1,35 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import Swal from "sweetalert2";
 import { Plus, Search, UtensilsCrossed } from "lucide-react";
-import { FALLBACK_PLATO, formatoMoneda } from "../../../helpers/formato";
+import { cambiarEstadoMenuAPI } from "../../../helpers/queries";
+import { FALLBACK_PLATO, formatoMoneda, SWAL_BISTRO } from "../../../helpers/formato";
 
 const normalizar = (texto = "") => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-const TabMenusAdmin = ({ menus = [] }) => {
+const TabMenusAdmin = ({ menus = [], setMenus }) => {
   const [busqueda, setBusqueda] = useState("");
+  const [procesando, setProcesando] = useState(null);
   const filtrados = useMemo(() => {
     const termino = normalizar(busqueda.trim());
     return menus.filter((m) => normalizar(`${m.nombre} ${m.categoria}`).includes(termino));
   }, [menus, busqueda]);
+
+  const reemplazar = (actualizado) => setMenus((previos) => previos.map((m) => (m._id === actualizado._id ? actualizado : m)));
+
+  const alternarEstado = async (menu) => {
+    setProcesando(menu._id);
+    try {
+      const respuesta = await cambiarEstadoMenuAPI(menu._id, menu.estado === "disponible" ? "no_disponible" : "disponible");
+      const datos = await respuesta.json();
+      if (!respuesta.ok) throw new Error(datos.mensaje);
+      reemplazar(datos.menu);
+    } catch (error) {
+      Swal.fire({ ...SWAL_BISTRO, icon: "error", title: "No se pudo actualizar", text: error.message || "Intentá nuevamente." });
+    } finally {
+      setProcesando(null);
+    }
+  };
 
   return (
     <section aria-labelledby="titulo-menus" className="space-y-5">
@@ -49,6 +68,16 @@ const TabMenusAdmin = ({ menus = [] }) => {
                 </p>
               </div>
               <p className="font-bold text-gold">{formatoMoneda(menu.precio)}</p>
+              <button
+                type="button"
+                onClick={() => alternarEstado(menu)}
+                disabled={procesando === menu._id}
+                aria-pressed={menu.estado === "disponible"}
+                aria-label={`Cambiar disponibilidad de ${menu.nombre}`}
+                className={`min-w-32 rounded-full px-3 py-1.5 text-xs font-semibold transition disabled:opacity-50 ${menu.estado === "disponible" ? "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25" : "bg-red-500/15 text-red-300 hover:bg-red-500/25"}`}
+              >
+                {menu.estado === "disponible" ? "Disponible" : "No disponible"}
+              </button>
             </li>
           ))}
         </ul>
