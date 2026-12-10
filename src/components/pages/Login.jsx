@@ -6,9 +6,10 @@ import { Eye, EyeOff, Flame, Loader2, LogIn } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { REGEX_EMAIL } from "../../helpers/validaciones";
 import { SWAL_BISTRO } from "../../helpers/formato";
+import AccesoDemo from "./auth/AccesoDemo";
 
 const Login = () => {
-  const { login } = useAuth();
+  const { login, loginDemo } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const destino = location.state?.from?.pathname || "/";
@@ -27,6 +28,26 @@ const Login = () => {
   const rutaPostLogin = (rol) =>
     rol === "admin" ? "/administrador" : destino === "/login" ? "/" : destino;
 
+  const darBienvenida = async ({ nombre, rol }) => {
+    await Swal.fire({
+      icon: "success",
+      title: `¡Bienvenido, ${nombre}!`,
+      text: "Ingresaste a La Brasa & Mesa",
+      timer: 1300,
+      showConfirmButton: false,
+      ...SWAL_BISTRO,
+    });
+    navigate(rutaPostLogin(rol), { replace: true });
+  };
+
+  const ingresarDemo = async (rol) => {
+    setEnviando(true);
+    const res = loginDemo(rol);
+    if (res.ok) await darBienvenida(res.usuario);
+    else Swal.fire({ icon: "error", title: "No se pudo ingresar", text: res.mensaje, ...SWAL_BISTRO });
+    setEnviando(false);
+  };
+
   const onSubmit = async (data) => {
     setEnviando(true);
     setEmailPendiente("");
@@ -34,15 +55,7 @@ const Login = () => {
       const email = data.email.trim();
       const res = await login({ email, password: data.password });
       if (res.ok) {
-        await Swal.fire({
-          icon: "success",
-          title: `¡Bienvenido, ${res.usuario.nombre}!`,
-          text: "Ingresaste a La Brasa & Mesa",
-          timer: 1300,
-          showConfirmButton: false,
-          ...SWAL_BISTRO,
-        });
-        navigate(rutaPostLogin(res.usuario.rol), { replace: true });
+        await darBienvenida(res.usuario);
         return;
       }
       if (res.status === 403 && res.mensaje?.toLowerCase().includes("verificada")) {
@@ -130,6 +143,8 @@ const Login = () => {
             </Link>
           </div>
         )}
+
+        <AccesoDemo deshabilitado={enviando} onIngresar={ingresarDemo} />
 
         <div className="mt-6 pt-5 border-t border-white/10 text-center text-sm text-muted">
           ¿Todavía no tenés cuenta?{" "}
