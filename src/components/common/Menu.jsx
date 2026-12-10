@@ -4,6 +4,7 @@ import { Flame, LogIn, LogOut, ShoppingBag, UserRound } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { usePedido } from "../../context/PedidoContext";
 import { SWAL_BISTRO } from "../../helpers/formato";
+import MenuMovil from "./MenuMovil";
 
 const claseEnlace = ({ isActive }) =>
   `relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive ? "text-gold" : "text-cream/80 hover:text-cream"}`;
@@ -31,7 +32,7 @@ const Menu = () => {
   return (
     <header className="sticky top-0 z-40 border-b border-cream/10 bg-espresso/95 backdrop-blur">
       <nav aria-label="Navegación principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-cream">
+        <Link to="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-base font-bold text-cream sm:text-lg">
           <Flame className="h-6 w-6 text-ember" aria-hidden="true" /> La Brasa & Mesa
         </Link>
 
@@ -74,6 +75,7 @@ const Menu = () => {
               <LogIn className="h-4 w-4" aria-hidden="true" /> Ingresar
             </Link>
           )}
+          <MenuMovil />
         </div>
       </nav>
     </header>
