@@ -1,9 +1,23 @@
+import { useEffect } from "react";
 import { Plus, X } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { FALLBACK_PLATO, formatoMoneda } from "../../../helpers/formato";
 
 const ModalDetalleMenu = ({ menu, onCerrar, onAgregar }) => {
   const { esAdmin } = useAuth();
+
+  useEffect(() => {
+    if (!menu) return;
+    const cerrarConEscape = (e) => e.key === "Escape" && onCerrar();
+    const overflowPrevio = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", cerrarConEscape);
+    return () => {
+      document.body.style.overflow = overflowPrevio;
+      window.removeEventListener("keydown", cerrarConEscape);
+    };
+  }, [menu, onCerrar]);
+
   if (!menu) return null;
   const disponible = menu.estado === "disponible";
 
@@ -19,6 +33,7 @@ const ModalDetalleMenu = ({ menu, onCerrar, onAgregar }) => {
         <button
           type="button"
           onClick={onCerrar}
+          autoFocus
           aria-label="Cerrar detalle"
           className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-espresso/80 text-cream hover:text-ember"
         >
