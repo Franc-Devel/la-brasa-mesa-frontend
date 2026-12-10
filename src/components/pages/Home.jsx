@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { listarCategoriasAPI, listarMenusAPI } from "../../helpers/queries";
 import { usePedido } from "../../context/PedidoContext";
 import HeroRestaurante from "./menu/HeroRestaurante";
@@ -9,8 +9,9 @@ import CardMenu from "./menu/CardMenu";
 const Home = () => {
   const { agregarMenu } = usePedido();
   const [filtros, setFiltros] = useState(FILTROS_INICIALES);
+  const [pagina, setPagina] = useState(1);
   const [categorias, setCategorias] = useState([]);
-  const [resultado, setResultado] = useState({ menus: [], cantidadMenus: 0 });
+  const [resultado, setResultado] = useState({ menus: [], cantidadMenus: 0, totalPaginas: 1 });
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
 
@@ -25,7 +26,7 @@ const Home = () => {
     let vigente = true;
     const espera = setTimeout(async () => {
       try {
-        const respuesta = await listarMenusAPI(filtros);
+        const respuesta = await listarMenusAPI({ ...filtros, pagina });
         if (!respuesta.ok) throw new Error();
         const datos = await respuesta.json();
         if (vigente) {
@@ -42,11 +43,18 @@ const Home = () => {
       vigente = false;
       clearTimeout(espera);
     };
-  }, [filtros]);
+  }, [filtros, pagina]);
 
   const cambiarFiltros = (nuevos) => {
     setCargando(true);
     setFiltros(nuevos);
+    setPagina(1);
+  };
+
+  const irAPagina = (nueva) => {
+    setCargando(true);
+    setPagina(nueva);
+    document.getElementById("carta")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -71,6 +79,18 @@ const Home = () => {
           <div className={`mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${cargando ? "opacity-60" : ""}`}>
             {resultado.menus.map((menu) => <CardMenu key={menu._id} menu={menu} onAgregar={agregarMenu} />)}
           </div>
+        )}
+
+        {resultado.totalPaginas > 1 && (
+          <nav aria-label="Paginación de la carta" className="mt-8 flex items-center justify-center gap-3">
+            <button type="button" onClick={() => irAPagina(pagina - 1)} disabled={pagina <= 1 || cargando} className="btn-outline-warm px-3 py-2 text-sm disabled:opacity-40">
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Anterior
+            </button>
+            <span className="text-sm text-muted">Página {pagina} de {resultado.totalPaginas}</span>
+            <button type="button" onClick={() => irAPagina(pagina + 1)} disabled={pagina >= resultado.totalPaginas || cargando} className="btn-outline-warm px-3 py-2 text-sm disabled:opacity-40">
+              Siguiente <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </nav>
         )}
       </section>
     </>
