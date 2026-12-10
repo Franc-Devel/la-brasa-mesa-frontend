@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { ClipboardList, Loader2, Tags, UtensilsCrossed, Users } from "lucide-react";
-import { listarCategoriasAPI, listarMenusAPI, listarPedidosAdminAPI, listarUsuariosAdminAPI } from "../../helpers/queries";
+import Swal from "sweetalert2";
+import { ClipboardList, Loader2, RotateCcw, Tags, UtensilsCrossed, Users } from "lucide-react";
+import { listarCategoriasAPI, listarMenusAPI, listarPedidosAdminAPI, listarUsuariosAdminAPI, restaurarCartaAPI } from "../../helpers/queries";
+import { SWAL_BISTRO } from "../../helpers/formato";
 import EstadisticasAdmin from "./admin/EstadisticasAdmin";
 import TabCategoriasAdmin from "./admin/TabCategoriasAdmin";
 import TabMenusAdmin from "./admin/TabMenusAdmin";
@@ -27,6 +29,7 @@ const Administrador = () => {
   const [usuarios, setUsuarios] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  const [restaurando, setRestaurando] = useState(false);
 
   useEffect(() => {
     Promise.all([
@@ -45,9 +48,41 @@ const Administrador = () => {
       .finally(() => setCargando(false));
   }, []);
 
+  const restaurarCarta = async () => {
+    const { isConfirmed } = await Swal.fire({
+      ...SWAL_BISTRO,
+      icon: "question",
+      title: "¿Restaurar la carta?",
+      text: "Se vuelven a agregar los platos y categorías iniciales que falten. No se borra nada.",
+      showCancelButton: true,
+      confirmButtonText: "Sí, restaurar",
+      cancelButtonText: "Cancelar",
+    });
+    if (!isConfirmed) return;
+    setRestaurando(true);
+    try {
+      const { mensaje } = await leer(restaurarCartaAPI());
+      const [datosMenus, datosCategorias] = await Promise.all([leer(listarMenusAPI({ limite: 100 })), leer(listarCategoriasAPI(true))]);
+      setMenus(datosMenus.menus);
+      setCategorias(datosCategorias);
+      Swal.fire({ ...SWAL_BISTRO, icon: "success", title: mensaje });
+    } catch {
+      Swal.fire({ ...SWAL_BISTRO, icon: "error", title: "No se pudo restaurar la carta", text: "Intentá nuevamente." });
+    } finally {
+      setRestaurando(false);
+    }
+  };
+
   return (
     <section className="mx-auto max-w-6xl space-y-8 px-4 py-12">
-      <h1 className="font-display text-3xl font-bold text-cream sm:text-4xl">Panel de administración</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="font-display text-3xl font-bold text-cream sm:text-4xl">Panel de administración</h1>
+        {!cargando && !error && (
+          <button type="button" onClick={restaurarCarta} disabled={restaurando} className="btn-outline-warm px-4 py-2 text-sm disabled:opacity-50">
+            <RotateCcw className="h-4 w-4" aria-hidden="true" /> {restaurando ? "Restaurando..." : "Restaurar carta"}
+          </button>
+        )}
+      </div>
       {cargando ? (
         <div role="status" className="flex justify-center py-16 text-gold"><Loader2 className="h-8 w-8 animate-spin" aria-label="Cargando panel" /></div>
       ) : error ? (
