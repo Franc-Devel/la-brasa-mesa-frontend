@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import ScrollToTop from "./components/common/ScrollToTop";
+import Menu from "./components/common/Menu";
 import ProtectorAdmin from "./components/routes/ProtectorAdmin";
 import ProtectorAutenticado from "./components/routes/ProtectorAutenticado";
 import Login from "./components/pages/Login";
@@ -26,32 +27,35 @@ const Rutas = () => {
       </div>
     );
   return (
-    <main className="min-h-screen">
-      <Routes>
-        <Route path="/" element={<HeroRestaurante />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/registro" element={<Proximamente titulo="Registro" />} />
-        <Route path="/verificar" element={<Proximamente titulo="Verificar cuenta" />} />
-        <Route path="/pedidos" element={<Proximamente titulo="Mi pedido" />} />
-        <Route path="/nosotros" element={<Nosotros />} />
-        <Route path="/contacto" element={<Proximamente titulo="Contacto" />} />
-        <Route path="/404" element={<Error404 />} />
-        <Route element={<ProtectorAutenticado />}>
-          <Route path="/cuenta" element={<Proximamente titulo="Mi cuenta" />} />
-        </Route>
-        <Route element={<ProtectorAutenticado soloCliente />}>
-          <Route path="/pago/:id" element={<Proximamente titulo="Pago del pedido" />} />
-          <Route path="/pago/resultado/:estado" element={<Proximamente titulo="Resultado del pago" />} />
-        </Route>
-        <Route path="/administrador" element={<ProtectorAdmin />}>
-          <Route index element={<Proximamente titulo="Panel de administración" />} />
-          <Route path="menus/crear" element={<Proximamente titulo="Nuevo plato" />} />
-          <Route path="menus/editar/:id" element={<Proximamente titulo="Editar plato" />} />
-        </Route>
-        <Route path="/admin" element={<Navigate to="/administrador" replace />} />
-        <Route path="*" element={<Error404 />} />
-      </Routes>
-    </main>
+    <>
+      <Menu />
+      <main className="min-h-screen">
+        <Routes>
+          <Route path="/" element={<HeroRestaurante />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Proximamente titulo="Registro" />} />
+          <Route path="/verificar" element={<Proximamente titulo="Verificar cuenta" />} />
+          <Route path="/pedidos" element={<Proximamente titulo="Mi pedido" />} />
+          <Route path="/nosotros" element={<Nosotros />} />
+          <Route path="/contacto" element={<Proximamente titulo="Contacto" />} />
+          <Route path="/404" element={<Error404 />} />
+          <Route element={<ProtectorAutenticado />}>
+            <Route path="/cuenta" element={<Proximamente titulo="Mi cuenta" />} />
+          </Route>
+          <Route element={<ProtectorAutenticado soloCliente />}>
+            <Route path="/pago/:id" element={<Proximamente titulo="Pago del pedido" />} />
+            <Route path="/pago/resultado/:estado" element={<Proximamente titulo="Resultado del pago" />} />
+          </Route>
+          <Route path="/administrador" element={<ProtectorAdmin />}>
+            <Route index element={<Proximamente titulo="Panel de administración" />} />
+            <Route path="menus/crear" element={<Proximamente titulo="Nuevo plato" />} />
+            <Route path="menus/editar/:id" element={<Proximamente titulo="Editar plato" />} />
+          </Route>
+          <Route path="/admin" element={<Navigate to="/administrador" replace />} />
+          <Route path="*" element={<Error404 />} />
+        </Routes>
+      </main>
+    </>
   );
 };
 
