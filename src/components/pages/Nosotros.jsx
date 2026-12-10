@@ -4,7 +4,6 @@ import { Flame, Quote } from "lucide-react";
 const EQUIPO = [
   { nombre: "Francisco Delgado", rol: "Tech Lead & Desarrollador", foto: "francisco" },
   { nombre: "Agustín Penza", rol: "Scrum Master & Desarrollador", foto: "agustin" },
-  { nombre: "Facundo Vallejoram", rol: "Desarrollador", foto: "facundo" },
 ];
 
 const Avatar = ({ nombre, foto }) => {
@@ -50,7 +49,7 @@ const Nosotros = () => (
     </div>
 
     <h2 className="mt-16 text-center font-display text-2xl font-bold text-cream sm:text-3xl">Nuestro equipo</h2>
-    <ul className="mt-8 grid gap-6 sm:grid-cols-3">
+    <ul className="mx-auto mt-8 grid max-w-2xl gap-6 sm:grid-cols-2">
       {EQUIPO.map((integrante) => (
         <li key={integrante.foto} className="bistro-card p-6 text-center">
           <Avatar {...integrante} />
