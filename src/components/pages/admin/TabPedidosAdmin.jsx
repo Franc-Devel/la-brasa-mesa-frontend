@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { ClipboardList } from "lucide-react";
-import { formatoFecha, formatoMoneda } from "../../../helpers/formato";
+import Swal from "sweetalert2";
+import { Check, ClipboardList, X } from "lucide-react";
+import { cambiarEstadoPedidoAPI } from "../../../helpers/queries";
+import { formatoFecha, formatoMoneda, SWAL_BISTRO } from "../../../helpers/formato";
 
 const ESTADOS = {
   pendiente: { texto: "Pendiente", clase: "bg-gold/15 text-gold" },
@@ -9,9 +11,35 @@ const ESTADOS = {
 };
 const FILTROS = [["todos", "Todos"], ["pendiente", "Pendientes"], ["realizado", "Realizados"], ["cancelado", "Cancelados"]];
 
-const TabPedidosAdmin = ({ pedidos = [] }) => {
+const TabPedidosAdmin = ({ pedidos = [], setPedidos }) => {
   const [filtro, setFiltro] = useState("todos");
+  const [procesando, setProcesando] = useState(null);
   const visibles = filtro === "todos" ? pedidos : pedidos.filter((p) => p.estado === filtro);
+
+  const cambiarEstado = async (pedido, estado) => {
+    if (estado === "cancelado") {
+      const { isConfirmed } = await Swal.fire({
+        ...SWAL_BISTRO,
+        icon: "warning",
+        title: `¿Cancelar el pedido #${pedido._id.slice(-6).toUpperCase()}?`,
+        showCancelButton: true,
+        confirmButtonText: "Sí, cancelar pedido",
+        cancelButtonText: "Volver",
+      });
+      if (!isConfirmed) return;
+    }
+    setProcesando(pedido._id);
+    try {
+      const respuesta = await cambiarEstadoPedidoAPI(pedido._id, estado);
+      const datos = await respuesta.json();
+      if (!respuesta.ok) throw new Error(datos.mensaje);
+      setPedidos((previos) => previos.map((p) => (p._id === pedido._id ? datos.pedido : p)));
+    } catch (error) {
+      Swal.fire({ ...SWAL_BISTRO, icon: "error", title: "No se pudo actualizar", text: error.message || "Intentá nuevamente." });
+    } finally {
+      setProcesando(null);
+    }
+  };
 
   return (
     <section aria-labelledby="titulo-pedidos" className="space-y-5">
@@ -52,6 +80,16 @@ const TabPedidosAdmin = ({ pedidos = [] }) => {
                 </ul>
                 {pedido.notas && <p className="mt-2 break-words rounded-lg bg-gold/10 px-3 py-2 text-sm text-gold">Notas: {pedido.notas}</p>}
                 <p className="mt-3 border-t border-white/10 pt-3 text-right font-bold text-gold">Total {formatoMoneda(pedido.costoTotal)}</p>
+                {pedido.estado === "pendiente" && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button type="button" onClick={() => cambiarEstado(pedido, "realizado")} disabled={procesando === pedido._id} className="btn-ember flex-1 px-4 py-2 text-sm disabled:opacity-50">
+                      <Check className="h-4 w-4" aria-hidden="true" /> Marcar Realizado
+                    </button>
+                    <button type="button" onClick={() => cambiarEstado(pedido, "cancelado")} disabled={procesando === pedido._id} className="flex items-center justify-center gap-2 rounded-lg border border-red-400/40 px-4 py-2 text-sm text-red-300 hover:bg-red-500/10 disabled:opacity-50">
+                      <X className="h-4 w-4" aria-hidden="true" /> Cancelar
+                    </button>
+                  </div>
+                )}
               </li>
             );
           })}
