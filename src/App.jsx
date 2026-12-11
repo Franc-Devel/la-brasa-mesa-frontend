@@ -14,6 +14,7 @@ import Home from "./components/pages/Home";
 import Administrador from "./components/pages/Administrador";
 import Nosotros from "./components/pages/Nosotros";
 import Pedidos from "./components/pages/Pedidos";
+import PagoPedido from "./components/pages/PagoPedido";
 import Error404 from "./components/pages/Error404";
 import FormularioMenu from "./components/pages/admin/FormularioMenu";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -51,7 +52,7 @@ const Rutas = () => {
             <Route path="/cuenta" element={<Cuenta />} />
           </Route>
           <Route element={<ProtectorAutenticado soloCliente />}>
-            <Route path="/pago/:id" element={<Proximamente titulo="Pago del pedido" />} />
+            <Route path="/pago/:id" element={<PagoPedido />} />
             <Route path="/pago/resultado/:estado" element={<Proximamente titulo="Resultado del pago" />} />
           </Route>
           <Route path="/administrador" element={<ProtectorAdmin />}>
