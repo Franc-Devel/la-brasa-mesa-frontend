@@ -15,17 +15,11 @@ import Administrador from "./components/pages/Administrador";
 import Nosotros from "./components/pages/Nosotros";
 import Pedidos from "./components/pages/Pedidos";
 import PagoPedido from "./components/pages/PagoPedido";
+import PagoResultado from "./components/pages/PagoResultado";
 import Error404 from "./components/pages/Error404";
 import FormularioMenu from "./components/pages/admin/FormularioMenu";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { PedidoProvider } from "./context/PedidoContext";
-
-const Proximamente = ({ titulo }) => (
-  <section className="mx-auto max-w-lg px-4 py-24 text-center">
-    <h1 className="font-display text-3xl font-bold text-cream">{titulo}</h1>
-    <p className="mt-3 text-muted">Próximamente</p>
-  </section>
-);
 
 const Rutas = () => {
   const { cargandoSesion } = useAuth();
@@ -53,7 +47,7 @@ const Rutas = () => {
           </Route>
           <Route element={<ProtectorAutenticado soloCliente />}>
             <Route path="/pago/:id" element={<PagoPedido />} />
-            <Route path="/pago/resultado/:estado" element={<Proximamente titulo="Resultado del pago" />} />
+            <Route path="/pago/resultado/:estado" element={<PagoResultado />} />
           </Route>
           <Route path="/administrador" element={<ProtectorAdmin />}>
             <Route index element={<Administrador />} />
