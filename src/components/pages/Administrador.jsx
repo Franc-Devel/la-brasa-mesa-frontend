@@ -7,6 +7,7 @@ import EstadisticasAdmin from "./admin/EstadisticasAdmin";
 import TabCategoriasAdmin from "./admin/TabCategoriasAdmin";
 import TabMenusAdmin from "./admin/TabMenusAdmin";
 import TabPedidosAdmin from "./admin/TabPedidosAdmin";
+import TabUsuariosAdmin from "./admin/TabUsuariosAdmin";
 
 const PESTANAS = [
   { id: "pedidos", texto: "Pedidos", icono: ClipboardList },
@@ -110,37 +111,7 @@ const Administrador = () => {
             {pestana === "pedidos" && <TabPedidosAdmin pedidos={pedidos} setPedidos={setPedidos} />}
             {pestana === "menus" && <TabMenusAdmin menus={menus} setMenus={setMenus} />}
             {pestana === "categorias" && <TabCategoriasAdmin categorias={categorias} setCategorias={setCategorias} />}
-            {pestana === "usuarios" && (
-              <section aria-labelledby="titulo-usuarios" className="space-y-4">
-                <h2 id="titulo-usuarios" className="text-xl font-bold text-cream">Usuarios registrados</h2>
-                {usuarios.length === 0 ? (
-                  <p className="bistro-card p-6 text-center text-muted">Todavía no hay usuarios registrados.</p>
-                ) : (
-                  <div className="bistro-card overflow-x-auto">
-                    <table aria-labelledby="titulo-usuarios" className="w-full text-left text-sm">
-                      <thead className="border-b border-white/10 text-muted">
-                        <tr>
-                          <th scope="col" className="px-4 py-3">Nombre</th>
-                          <th scope="col" className="px-4 py-3">Email</th>
-                          <th scope="col" className="px-4 py-3">Rol</th>
-                          <th scope="col" className="px-4 py-3">Estado</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-white/10 text-cream">
-                        {usuarios.map((usuario) => (
-                          <tr key={usuario._id}>
-                            <th scope="row" className="px-4 py-3 font-medium">{usuario.nombre}</th>
-                            <td className="px-4 py-3">{usuario.email}</td>
-                            <td className="px-4 py-3 capitalize">{usuario.rol}</td>
-                            <td className="px-4 py-3 capitalize">{usuario.estado}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </section>
-            )}
+            {pestana === "usuarios" && <TabUsuariosAdmin usuarios={usuarios} setUsuarios={setUsuarios} />}
           </div>
         </>
       )}
