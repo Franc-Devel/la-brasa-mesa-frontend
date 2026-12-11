@@ -18,7 +18,7 @@ const CardMenu = ({ menu, onAgregar, onDetalle }) => {
   const cantidad = seleccion.find((item) => item._id === menu._id)?.cantidad ?? 0;
 
   return (
-    <article className="bistro-card flex flex-col overflow-hidden">
+    <article className="bistro-card flex flex-col overflow-hidden p-0">
       <div className="relative">
         <img
           src={menu.imagen || FALLBACK_PLATO}

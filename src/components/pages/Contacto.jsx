@@ -169,7 +169,7 @@ const Contacto = () => {
             </div>
           </div>
 
-          <div className="bistro-card h-[300px] overflow-hidden sm:h-[340px]">
+          <div className="bistro-card h-[300px] overflow-hidden p-0 sm:h-[340px]">
             <iframe
               title="Ubicación de La Brasa & Mesa en San Miguel de Tucumán"
               src="https://www.openstreetmap.org/export/embed.html?bbox=-65.2130%2C-26.8390%2C-65.2020%2C-26.8320&layer=mapnik&marker=-26.8367%2C-65.2072"
