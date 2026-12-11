@@ -118,7 +118,7 @@ const VerificarCuenta = () => {
                 pattern: { value: REGEX_EMAIL, message: "Correo inválido" },
               })}
             />
-            {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
+            {errors.email && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
           </div>
 
           <div>
@@ -137,7 +137,7 @@ const VerificarCuenta = () => {
                 pattern: { value: /^\d{6}$/, message: "Debe contener exactamente 6 dígitos" },
               })}
             />
-            {errors.codigo && <p className="mt-1 text-xs text-rose-400">{errors.codigo.message}</p>}
+            {errors.codigo && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.codigo.message}</p>}
           </div>
 
           <button type="submit" disabled={enviando} className="btn-ember w-full">

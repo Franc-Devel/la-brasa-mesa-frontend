@@ -90,7 +90,7 @@ const Registro = () => {
                 maxLength: { value: 100, message: "Máximo 100 caracteres" },
               })}
             />
-            {errors.nombre && <p className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
+            {errors.nombre && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
           </div>
 
           <div>
@@ -108,7 +108,7 @@ const Registro = () => {
                 pattern: { value: REGEX_EMAIL, message: "Formato de correo electrónico inválido" },
               })}
             />
-            {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
+            {errors.email && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
           </div>
 
           <div>
@@ -139,7 +139,7 @@ const Registro = () => {
                 {verPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            {errors.password && <p className="mt-1 text-xs text-rose-400">{errors.password.message}</p>}
+            {errors.password && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.password.message}</p>}
             <ChecklistPassword password={passwordActual} />
           </div>
 
@@ -168,7 +168,7 @@ const Registro = () => {
                 {verRep ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            {errors.confirmar && <p className="mt-1 text-xs text-rose-400">{errors.confirmar.message}</p>}
+            {errors.confirmar && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.confirmar.message}</p>}
           </div>
 
           <button type="submit" disabled={enviando} className="btn-ember w-full">

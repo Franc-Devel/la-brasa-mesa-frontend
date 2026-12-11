@@ -23,14 +23,11 @@ const SeccionImagenMenu = ({ register, control, errors, imagenActual = "" }) => 
         <div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-cream/20 text-sm text-muted">Sin imagen seleccionada</div>
       )}
       <div>
-        <label htmlFor="imagen-archivo" className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-cream/20 px-4 py-3 text-sm text-cream hover:bg-white/5">
-          <ImageUp className="h-4 w-4 text-gold" aria-hidden="true" /> {archivo?.[0]?.name || "Subir JPG, PNG o WebP (máx. 2 MB)"}
-        </label>
         <input
           id="imagen-archivo"
           type="file"
           accept={TIPOS_IMAGEN_PERMITIDOS.join(",")}
-          className="sr-only"
+          className="peer sr-only"
           aria-invalid={!!errors.imagenArchivo}
           {...register("imagenArchivo", {
             validate: (lista) => {
@@ -41,6 +38,9 @@ const SeccionImagenMenu = ({ register, control, errors, imagenActual = "" }) => 
             },
           })}
         />
+        <label htmlFor="imagen-archivo" className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-cream/20 px-4 py-3 text-sm text-cream peer-focus-visible:ring-2 peer-focus-visible:ring-gold hover:bg-white/5">
+          <ImageUp className="h-4 w-4 text-gold" aria-hidden="true" /> {archivo?.[0]?.name || "Subir JPG, PNG o WebP (máx. 2 MB)"}
+        </label>
         {errors.imagenArchivo && <p role="alert" className="mt-1 text-sm text-red-400">{errors.imagenArchivo.message}</p>}
       </div>
       <div>

@@ -87,7 +87,7 @@ const Contacto = () => {
                   maxLength: { value: 80, message: "Máximo 80 caracteres" },
                 })}
               />
-              {errors.nombre && <p className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
+              {errors.nombre && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
             </div>
 
             <div>
@@ -105,7 +105,7 @@ const Contacto = () => {
                   pattern: { value: REGEX_EMAIL, message: "Formato de email inválido" },
                 })}
               />
-              {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
+              {errors.email && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
             </div>
 
             <div>
@@ -124,7 +124,7 @@ const Contacto = () => {
                   maxLength: { value: 600, message: "Máximo 600 caracteres" },
                 })}
               />
-              {errors.mensaje && <p className="mt-1 text-xs text-rose-400">{errors.mensaje.message}</p>}
+              {errors.mensaje && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.mensaje.message}</p>}
             </div>
 
             <button type="submit" disabled={enviando} className="btn-ember w-full">

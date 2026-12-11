@@ -98,7 +98,7 @@ const Login = () => {
                 pattern: { value: REGEX_EMAIL, message: "Ingresá un correo electrónico válido" },
               })}
             />
-            {errors.email && <p className="text-rose-400 text-xs mt-1">{errors.email.message}</p>}
+            {errors.email && <p role="alert" className="text-rose-400 text-xs mt-1">{errors.email.message}</p>}
           </div>
 
           <div>
@@ -127,7 +127,7 @@ const Login = () => {
                 {verPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            {errors.password && <p className="text-rose-400 text-xs mt-1">{errors.password.message}</p>}
+            {errors.password && <p role="alert" className="text-rose-400 text-xs mt-1">{errors.password.message}</p>}
           </div>
 
           <button type="submit" disabled={enviando} className="btn-ember w-full">
