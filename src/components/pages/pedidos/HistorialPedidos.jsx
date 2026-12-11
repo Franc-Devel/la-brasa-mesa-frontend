@@ -1,4 +1,5 @@
-import { Loader2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { CreditCard, Loader2 } from "lucide-react";
 import { formatoFecha, formatoMoneda } from "../../../helpers/formato";
 
 const ESTADOS = {
@@ -39,6 +40,15 @@ const HistorialPedidos = ({ pedidos = [], cargando = false, error = "" }) => (
               </ul>
               {pedido.notas && <p className="mt-2 break-words text-xs text-muted">Notas: {pedido.notas}</p>}
               <p className="mt-3 border-t border-white/10 pt-3 text-right font-bold text-gold">Total {formatoMoneda(pedido.costoTotal)}</p>
+              {pedido.estadoPago === "aprobado" ? (
+                <p className="mt-2 text-right text-sm font-semibold text-emerald-300">Pago aprobado</p>
+              ) : (
+                pedido.estado === "pendiente" && (
+                  <Link to={`/pago/${pedido._id}`} className="btn-ember mt-3 w-full text-sm sm:ml-auto sm:w-fit">
+                    <CreditCard className="h-4 w-4" aria-hidden="true" /> Ir a pagar
+                  </Link>
+                )
+              )}
             </li>
           );
         })}
