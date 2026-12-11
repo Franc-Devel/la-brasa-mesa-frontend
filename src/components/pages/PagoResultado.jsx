@@ -6,6 +6,7 @@ import { formatoMoneda } from "../../helpers/formato";
 
 const INTERVALO_MS = 4000;
 const MAX_CONSULTAS = 15;
+const TIEMPO_MAX_SOLICITUD_MS = 10000;
 
 const VISTAS = {
   verificando: { icono: Loader2, clase: "animate-spin text-gold", titulo: "Verificando tu pago", texto: "Estamos esperando la confirmación de Mercado Pago." },
@@ -18,41 +19,45 @@ const VISTAS = {
 const PagoResultado = () => {
   const [params] = useSearchParams();
   const id = params.get("pedido");
-  const [pedido, setPedido] = useState(null);
-  const [vista, setVista] = useState(id ? "verificando" : "error");
+  const [resultado, setResultado] = useState(null);
+  const pedido = resultado?.id === id ? resultado.pedido : null;
+  const vista = id ? (resultado?.id === id ? resultado.vista : "verificando") : "error";
 
   useEffect(() => {
     if (!id) return;
+    const controlador = new AbortController();
     let consultas = 0;
-    let vigente = true;
-    let intervalo = null;
-    const terminar = (resultado) => {
-      vigente = false;
-      clearInterval(intervalo);
-      setVista(resultado);
-    };
+    let siguiente;
+    let detalle = null;
+
+    const mostrar = (estado) => setResultado({ id, pedido: detalle, vista: estado });
+
     const consultar = async () => {
       consultas += 1;
-      const ultima = consultas >= MAX_CONSULTAS;
       try {
-        const respuesta = await obtenerPedidoAPI(id);
-        if (!vigente) return;
-        if ([400, 403, 404].includes(respuesta.status)) return terminar("error");
+        const signal = AbortSignal.any([
+          controlador.signal,
+          AbortSignal.timeout(TIEMPO_MAX_SOLICITUD_MS),
+        ]);
+        const respuesta = await obtenerPedidoAPI(id, signal);
+        if (controlador.signal.aborted) return;
+        if ([400, 401, 403, 404].includes(respuesta.status)) return mostrar("error");
         if (!respuesta.ok) throw new Error();
-        const datos = await respuesta.json();
-        if (!vigente) return;
-        setPedido(datos);
-        if (["aprobado", "rechazado"].includes(datos.estadoPago)) return terminar(datos.estadoPago);
+        detalle = await respuesta.json();
+        if (controlador.signal.aborted) return;
+        if (["aprobado", "rechazado"].includes(detalle.estadoPago)) return mostrar(detalle.estadoPago);
+        mostrar("verificando");
       } catch {
-        if (!vigente) return;
+        if (controlador.signal.aborted) return;
       }
-      if (ultima) terminar("demorado");
+      if (consultas >= MAX_CONSULTAS) return mostrar("demorado");
+      siguiente = setTimeout(consultar, INTERVALO_MS);
     };
-    intervalo = setInterval(consultar, INTERVALO_MS);
+
     consultar();
     return () => {
-      vigente = false;
-      clearInterval(intervalo);
+      controlador.abort();
+      clearTimeout(siguiente);
     };
   }, [id]);
 

@@ -5,7 +5,7 @@ export const crearPedidoAPI = (datos) =>
 
 export const misPedidosAPI = () => apiJson("/pedidos/mis-pedidos", { auth: true });
 
-export const obtenerPedidoAPI = (id) => apiJson(`/pedidos/${id}`, { auth: true });
+export const obtenerPedidoAPI = (id, signal) => apiJson(`/pedidos/${id}`, { auth: true, signal });
 
 export const listarPedidosAdminAPI = () => apiJson("/pedidos", { auth: true });
 
