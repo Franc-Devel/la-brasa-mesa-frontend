@@ -84,7 +84,7 @@ const TabCategoriasAdmin = ({ categorias = [], setCategorias }) => {
                 <button
                   type="button"
                   onClick={() => alternarEstado(categoria)}
-                  aria-label={`${activa ? "Inactivar" : "Activar"} ${categoria.nombre}`}
+                  aria-label={`${activa ? "Activa: inactivar" : "Inactiva: activar"} ${categoria.nombre}`}
                   className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${activa ? "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25" : "bg-white/10 text-muted hover:bg-white/20"}`}
                 >
                   <Power className="h-3.5 w-3.5" aria-hidden="true" /> {activa ? "Activa" : "Inactiva"}
