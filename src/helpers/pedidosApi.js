@@ -11,3 +11,9 @@ export const listarPedidosAdminAPI = () => apiJson("/pedidos", { auth: true });
 
 export const cambiarEstadoPedidoAPI = (id, estado) =>
   apiJson(`/pedidos/${id}/estado`, { method: "PATCH", body: { estado }, auth: true });
+
+export const iniciarPagoAPI = (id) =>
+  apiJson(`/pedidos/${id}/pagar`, { method: "POST", auth: true });
+
+export const confirmarPagoSalonAPI = (id) =>
+  apiJson(`/pedidos/${id}/pago-salon`, { method: "PATCH", auth: true });
