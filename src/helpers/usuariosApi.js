@@ -19,6 +19,9 @@ export const loginUsuarioAPI = (credenciales) =>
 export const logoutUsuarioAPI = () =>
   apiJson("/usuarios/logout", { method: "POST", auth: true });
 
+export const obtenerSesionAPI = () =>
+  apiJson("/usuarios/sesion", { auth: true });
+
 export const obtenerPerfilAPI = () =>
   apiJson("/usuarios/perfil", { auth: true });
 
