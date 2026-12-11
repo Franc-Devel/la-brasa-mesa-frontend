@@ -59,9 +59,9 @@ const Home = () => {
   };
 
   const agregar = (menu) => {
-    agregarMenu(menu);
+    const { ok, mensaje } = agregarMenu(menu);
     setDetalle(null);
-    toast.fire({ icon: "success", title: `${menu.nombre} agregado a tu pedido` });
+    toast.fire({ icon: ok ? "success" : "error", title: ok ? `${menu.nombre} agregado a tu pedido` : mensaje });
   };
 
   const irAPagina = (nueva) => {
