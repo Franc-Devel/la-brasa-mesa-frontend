@@ -1,13 +1,16 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Swal from "sweetalert2";
-import { ShieldCheck, UserCheck, Users, UserX } from "lucide-react";
+import { ShieldCheck, UserCheck, UserPlus, Users, UserX } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { cambiarEstadoUsuarioAPI } from "../../../helpers/queries";
 import { SWAL_BISTRO } from "../../../helpers/formato";
+import ModalAltaUsuario from "./ModalAltaUsuario";
 
 const TabUsuariosAdmin = ({ usuarios = [], setUsuarios }) => {
   const { usuarioLogueado } = useAuth();
   const [procesando, setProcesando] = useState(null);
+  const [modalAbierto, setModalAbierto] = useState(false);
+  const cerrarModal = useCallback(() => setModalAbierto(false), []);
 
   const alternarEstado = async (usuario) => {
     const inactivar = usuario.estado === "activo";
@@ -37,9 +40,14 @@ const TabUsuariosAdmin = ({ usuarios = [], setUsuarios }) => {
 
   return (
     <section aria-labelledby="titulo-usuarios" className="space-y-5">
-      <h2 id="titulo-usuarios" className="flex items-center gap-2 font-display text-2xl text-cream">
-        <Users className="h-6 w-6 text-gold" aria-hidden="true" /> Usuarios
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="titulo-usuarios" className="flex items-center gap-2 font-display text-2xl text-cream">
+          <Users className="h-6 w-6 text-gold" aria-hidden="true" /> Usuarios
+        </h2>
+        <button type="button" onClick={() => setModalAbierto(true)} className="btn-ember px-4 py-2 text-sm">
+          <UserPlus className="h-4 w-4" aria-hidden="true" /> Nuevo usuario
+        </button>
+      </div>
       <ul className="space-y-3">
         {usuarios.map((usuario) => {
           const activo = usuario.estado === "activo";
@@ -76,6 +84,15 @@ const TabUsuariosAdmin = ({ usuarios = [], setUsuarios }) => {
           );
         })}
       </ul>
+      {modalAbierto && (
+        <ModalAltaUsuario
+          onCerrar={cerrarModal}
+          onCreado={(nuevo) => {
+            setUsuarios((previos) => [nuevo, ...previos]);
+            cerrarModal();
+          }}
+        />
+      )}
     </section>
   );
 };
