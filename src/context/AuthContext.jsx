@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { loginUsuarioAPI, logoutUsuarioAPI, obtenerPerfilAPI } from "../helpers/usuariosApi";
+import { loginUsuarioAPI, logoutUsuarioAPI, obtenerSesionAPI } from "../helpers/usuariosApi";
 
 const AuthContext = createContext();
 const DEMO_SESSION_KEY = "labrasa_demo_session";
@@ -38,8 +38,9 @@ export const AuthProvider = ({ children }) => {
         }
         sessionStorage.removeItem(DEMO_SESSION_KEY);
       }
-      const res = await obtenerPerfilAPI();
-      setUsuarioLogueado(res?.status === 200 ? await res.json() : null);
+      const res = await obtenerSesionAPI();
+      const sesion = res.ok ? await res.json() : null;
+      setUsuarioLogueado(sesion?.usuario ?? null);
     } catch {
       setUsuarioLogueado(null);
     } finally {
