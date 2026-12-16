@@ -87,7 +87,7 @@ const Contacto = () => {
                   maxLength: { value: 80, message: "Máximo 80 caracteres" },
                 })}
               />
-              {errors.nombre && <p className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
+              {errors.nombre && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
             </div>
 
             <div>
@@ -105,7 +105,7 @@ const Contacto = () => {
                   pattern: { value: REGEX_EMAIL, message: "Formato de email inválido" },
                 })}
               />
-              {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
+              {errors.email && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
             </div>
 
             <div>
@@ -124,7 +124,7 @@ const Contacto = () => {
                   maxLength: { value: 600, message: "Máximo 600 caracteres" },
                 })}
               />
-              {errors.mensaje && <p className="mt-1 text-xs text-rose-400">{errors.mensaje.message}</p>}
+              {errors.mensaje && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.mensaje.message}</p>}
             </div>
 
             <button type="submit" disabled={enviando} className="btn-ember w-full">
@@ -169,7 +169,7 @@ const Contacto = () => {
             </div>
           </div>
 
-          <div className="bistro-card h-[300px] overflow-hidden sm:h-[340px]">
+          <div className="bistro-card h-[300px] overflow-hidden p-0 sm:h-[340px]">
             <iframe
               title="Ubicación de La Brasa & Mesa en San Miguel de Tucumán"
               src="https://www.openstreetmap.org/export/embed.html?bbox=-65.2130%2C-26.8390%2C-65.2020%2C-26.8320&layer=mapnik&marker=-26.8367%2C-65.2072"

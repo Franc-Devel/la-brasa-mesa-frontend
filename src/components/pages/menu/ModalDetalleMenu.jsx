@@ -27,7 +27,7 @@ const ModalDetalleMenu = ({ menu, onCerrar, onAgregar }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="titulo-detalle-menu"
-        className="bistro-card relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-b-none sm:rounded-b-2xl"
+        className="bistro-card relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-b-none p-0 sm:rounded-b-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button

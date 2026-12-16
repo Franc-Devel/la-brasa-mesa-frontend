@@ -9,7 +9,7 @@ const Tarjeta = ({ icono: Icono, titulo, valor, detalle, className = "" }) => (
   <article className={`bistro-card flex flex-col gap-2 p-4 ${className}`}>
     <div className="flex items-center gap-2 text-sm text-muted">
       <Icono size={18} className="text-gold" aria-hidden="true" />
-      <h3>{titulo}</h3>
+      <h2>{titulo}</h2>
     </div>
     <p className="font-display text-2xl text-cream break-words">{valor}</p>
     {detalle && <p className="text-xs text-muted">{detalle}</p>}

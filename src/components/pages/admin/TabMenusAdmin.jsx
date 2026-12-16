@@ -97,8 +97,7 @@ const TabMenusAdmin = ({ menus = [], setMenus }) => {
                 type="button"
                 onClick={() => alternarEstado(menu)}
                 disabled={procesando === menu._id}
-                aria-pressed={menu.estado === "disponible"}
-                aria-label={`Cambiar disponibilidad de ${menu.nombre}`}
+                aria-label={`${menu.estado === "disponible" ? "Disponible" : "No disponible"}: cambiar ${menu.nombre}`}
                 className={`min-w-32 rounded-full px-3 py-1.5 text-xs font-semibold transition disabled:opacity-50 ${menu.estado === "disponible" ? "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25" : "bg-red-500/15 text-red-300 hover:bg-red-500/25"}`}
               >
                 {menu.estado === "disponible" ? "Disponible" : "No disponible"}

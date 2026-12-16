@@ -23,7 +23,7 @@ const HeroRestaurante = () => {
             <Clock className="h-4 w-4 text-gold" aria-hidden="true" /> Mar a Dom · 12 a 16 h y 20 a 00 h
           </li>
           <li className="flex items-center justify-center gap-2">
-            <MapPin className="h-4 w-4 text-gold" aria-hidden="true" /> Av. Mate de Luna 2100, San Miguel de Tucumán
+            <MapPin className="h-4 w-4 text-gold" aria-hidden="true" /> General Paz 576, San Miguel de Tucumán
           </li>
         </ul>
         <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">

@@ -120,7 +120,7 @@ const Cuenta = () => {
                 maxLength: { value: 100, message: "Máximo 100 caracteres" },
               })}
             />
-            {errors.nombre && <p className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
+            {errors.nombre && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
           </div>
 
           <div>
@@ -140,7 +140,7 @@ const Cuenta = () => {
                   "8-18 caracteres con mayúscula, minúscula, número y símbolo",
               })}
             />
-            {errors.password && <p className="mt-1 text-xs text-rose-400">{errors.password.message}</p>}
+            {errors.password && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.password.message}</p>}
           </div>
 
           <button type="submit" disabled={guardando} className="btn-ember">

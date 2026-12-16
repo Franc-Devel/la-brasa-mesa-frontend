@@ -18,7 +18,7 @@ const CardMenu = ({ menu, onAgregar, onDetalle }) => {
   const cantidad = seleccion.find((item) => item._id === menu._id)?.cantidad ?? 0;
 
   return (
-    <article className="bistro-card flex flex-col overflow-hidden">
+    <article className="bistro-card flex flex-col overflow-hidden p-0">
       <div className="relative">
         <img
           src={menu.imagen || FALLBACK_PLATO}
@@ -71,7 +71,7 @@ const CardMenu = ({ menu, onAgregar, onDetalle }) => {
               onClick={() => onAgregar(menu)}
               disabled={!disponible}
               className="btn-ember px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
-              aria-label={`Agregar ${menu.nombre} al pedido`}
+              aria-label={`Pedir ${menu.nombre}`}
             >
               <Plus className="h-4 w-4" aria-hidden="true" /> Pedir
             </button>

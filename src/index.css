@@ -18,8 +18,8 @@
   --bg-espresso: #14110f;
   --bg-card: #1f1a17;
   --bg-input: #27211d;
-  --accent-ember: #d95d39;
-  --accent-ember-hover: #c04d2c;
+  --accent-ember: #bd4a2a;
+  --accent-ember-hover: #a33f22;
   --accent-gold: #e8a838;
   --text-cream: #faf6f0;
   --text-muted: #b5a99c;
@@ -33,18 +33,20 @@ body {
   font-family: var(--font-display);
 }
 
-.bistro-card {
-  @apply rounded-2xl border border-white/10 bg-card p-6 shadow-lg shadow-black/40;
-}
+@layer components {
+  .bistro-card {
+    @apply rounded-2xl border border-white/10 bg-card p-6 shadow-lg shadow-black/40;
+  }
 
-.bistro-input {
-  @apply w-full rounded-lg border border-white/15 bg-input px-4 py-2.5 text-cream placeholder:text-muted focus:border-gold focus:ring-2 focus:ring-gold/40 focus:outline-none;
-}
+  .bistro-input {
+    @apply w-full rounded-lg border border-white/15 bg-input px-4 py-2.5 text-cream placeholder:text-muted focus:border-gold focus:ring-2 focus:ring-gold/40 focus:outline-none;
+  }
 
-.btn-ember {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ember px-5 py-2.5 font-semibold text-cream transition hover:bg-ember-hover focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
-}
+  .btn-ember {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ember px-5 py-2.5 font-semibold text-cream transition hover:bg-ember-hover focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+  }
 
-.btn-outline-warm {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gold px-5 py-2.5 font-semibold text-gold transition hover:bg-gold hover:text-espresso focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+  .btn-outline-warm {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gold px-5 py-2.5 font-semibold text-gold transition hover:bg-gold hover:text-espresso focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+  }
 }
