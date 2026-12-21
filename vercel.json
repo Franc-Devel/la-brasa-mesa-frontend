@@ -1,3 +1,18 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "has": [{ "type": "header", "key": "sec-fetch-site", "value": "same-origin" }],
+      "dest": "https://la-brasa-mesa-backend.onrender.com/api/$1",
+      "transforms": [{ "type": "request.headers", "op": "delete", "target": { "key": "origin" } }],
+      "headers": { "Cache-Control": "private, no-store" }
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "https://la-brasa-mesa-backend.onrender.com/api/$1",
+      "headers": { "Cache-Control": "private, no-store" }
+    },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
 }
