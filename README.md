@@ -63,7 +63,11 @@ El mismo proyecto funciona en Vercel o Netlify:
 3. Cargar `VITE_API_URL` con la URL pública del backend, terminada en `/api`.
 4. En el backend, agregar la URL del sitio a `CORS_ORIGINS` y `CLIENT_URL`.
 
-En Vercel, `vercel.json` ya redirige las rutas de React a `index.html`. En Netlify hay que agregar un archivo `public/_redirects` con `/* /index.html 200`.
+En Vercel, `vercel.json` redirige las rutas de React a `index.html` y permite reenviar `/api/*` hacia el backend para conservar cookies en el mismo origen. En Netlify hay que agregar un archivo `public/_redirects` con `/* /index.html 200`.
+
+### URLs publicadas
+- **Frontend (Vercel):** `https://la-brasa-mesa-dev.vercel.app`
+- **Backend API (Render):** `https://la-brasa-mesa-backend.onrender.com/api`
 
 ## Flujo de trabajo
 
