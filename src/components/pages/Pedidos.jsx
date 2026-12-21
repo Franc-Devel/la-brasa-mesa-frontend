@@ -12,12 +12,12 @@ import HistorialPedidos from "./pedidos/HistorialPedidos";
 const MAX_NOTAS = 300;
 
 const Pedidos = () => {
-  const { usuarioLogueado, setUsuarioLogueado, estaAutenticado, esAdmin } = useAuth();
+  const { setUsuarioLogueado, estaAutenticado, esAdmin } = useAuth();
   const { seleccion, mesa, setMesa, costoTotal, agregarMenu, restarMenu, quitarMenu, limpiarSeleccion } = usePedido();
   const [notas, setNotas] = useState("");
   const [errorMesa, setErrorMesa] = useState("");
   const [enviando, setEnviando] = useState(false);
-  const usaBackend = estaAutenticado && !esAdmin && !usuarioLogueado.esDemo;
+  const usaBackend = estaAutenticado && !esAdmin;
   const [historial, setHistorial] = useState({ pedidos: [], cargando: usaBackend, error: "" });
 
   useEffect(() => {
@@ -34,8 +34,7 @@ const Pedidos = () => {
     e.preventDefault();
     if (!mesa) return setErrorMesa("Ingresá tu número de mesa, del 1 al 50");
     setErrorMesa("");
-    if (!usaBackend)
-      return Swal.fire({ ...SWAL_BISTRO, icon: "info", title: "Cuenta de demostración", text: "Ingresá con una cuenta real para enviar el pedido a la cocina." });
+    if (!usaBackend) return;
     setEnviando(true);
     try {
       const respuesta = await crearPedidoAPI({

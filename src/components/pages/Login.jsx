@@ -6,10 +6,9 @@ import { Eye, EyeOff, Flame, Loader2, LogIn } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { REGEX_EMAIL } from "../../helpers/validaciones";
 import { SWAL_BISTRO } from "../../helpers/formato";
-import AccesoDemo from "./auth/AccesoDemo";
 
 const Login = () => {
-  const { login, loginDemo } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const destino = location.state?.from?.pathname || "/";
@@ -38,14 +37,6 @@ const Login = () => {
       ...SWAL_BISTRO,
     });
     navigate(rutaPostLogin(rol), { replace: true });
-  };
-
-  const ingresarDemo = async (rol) => {
-    setEnviando(true);
-    const res = loginDemo(rol);
-    if (res.ok) await darBienvenida(res.usuario);
-    else Swal.fire({ icon: "error", title: "No se pudo ingresar", text: res.mensaje, ...SWAL_BISTRO });
-    setEnviando(false);
   };
 
   const onSubmit = async (data) => {
@@ -143,8 +134,6 @@ const Login = () => {
             </Link>
           </div>
         )}
-
-        <AccesoDemo deshabilitado={enviando} onIngresar={ingresarDemo} />
 
         <div className="mt-6 pt-5 border-t border-white/10 text-center text-sm text-muted">
           ¿Todavía no tenés cuenta?{" "}
