@@ -14,6 +14,8 @@ const ENLACES = [
   { to: "/pedidos", texto: "Mi pedido" },
   { to: "/nosotros", texto: "Nosotros" },
   { to: "/contacto", texto: "Contacto" },
+  { to: "/404", texto: "Preguntas frecuentes" },
+  { to: "/404", texto: "Términos y condiciones" },
 ];
 
 const Footer = () => {
@@ -56,7 +58,7 @@ const Footer = () => {
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gold">Enlaces</h2>
           <ul className="space-y-2 text-sm">
             {ENLACES.filter(({ to }) => !(esAdmin && to === "/pedidos")).map(({ to, texto }) => (
-              <li key={to}><Link to={to} className="text-muted hover:text-cream">{texto}</Link></li>
+              <li key={texto}><Link to={to} className="text-muted hover:text-cream">{texto}</Link></li>
             ))}
             {esAdmin && (
               <li>
