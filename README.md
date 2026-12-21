@@ -48,11 +48,11 @@ El sitio queda en `http://localhost:5173`.
 
 | Ruta | Acceso |
 |---|---|
-| `/`, `/nosotros`, `/contacto`, `/pedidos` | Público |
+| `/`, `/nosotros`, `/contacto`, `/pedidos`, `/404` | Público |
 | `/login`, `/registro`, `/verificar` | Público |
 | `/cuenta` | Usuario con sesión |
 | `/pago/:id`, `/pago/resultado/:estado` | Cliente |
-| `/administrador` | Administrador |
+| `/administrador`, `/administrador/menus/nuevo`, `/administrador/menus/editar/:id` | Administrador |
 
 ## Deploy
 
