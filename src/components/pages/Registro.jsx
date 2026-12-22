@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import { Eye, EyeOff, Loader2, UserPlus } from "lucide-react";
 import { registrarUsuarioAPI } from "../../helpers/queries";
-import { REGEX_EMAIL, REGEX_PASSWORD } from "../../helpers/validaciones";
+import { REGEX_EMAIL, REGEX_NOMBRE, REGEX_PASSWORD } from "../../helpers/validaciones";
 import { SWAL_BISTRO } from "../../helpers/formato";
 import ChecklistPassword from "../common/ChecklistPassword";
 
@@ -88,6 +88,8 @@ const Registro = () => {
                 required: "El nombre es obligatorio",
                 minLength: { value: 3, message: "Mínimo 3 caracteres" },
                 maxLength: { value: 100, message: "Máximo 100 caracteres" },
+                pattern: { value: REGEX_NOMBRE, message: "Solo se permiten letras y espacios" },
+                validate: (v) => v.trim().length >= 3 || "Mínimo 3 caracteres",
               })}
             />
             {errors.nombre && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
