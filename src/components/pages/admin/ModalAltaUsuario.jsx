@@ -3,7 +3,7 @@ import { useForm, useWatch } from "react-hook-form";
 import Swal from "sweetalert2";
 import { UserPlus, X } from "lucide-react";
 import { crearUsuarioAdminAPI } from "../../../helpers/queries";
-import { REGEX_EMAIL, REGEX_PASSWORD } from "../../../helpers/validaciones";
+import { REGEX_EMAIL, REGEX_NOMBRE, REGEX_PASSWORD } from "../../../helpers/validaciones";
 import { SWAL_BISTRO } from "../../../helpers/formato";
 import ChecklistPassword from "../../common/ChecklistPassword";
 
@@ -61,6 +61,7 @@ const ModalAltaUsuario = ({ onCerrar, onCreado }) => {
               className="bistro-input w-full"
               {...register("nombre", {
                 required: "El nombre es obligatorio",
+                pattern: { value: REGEX_NOMBRE, message: "Solo se permiten letras y espacios" },
                 validate: (valor) => valor.trim().length >= 3 || "Debe tener al menos 3 caracteres",
               })}
             />

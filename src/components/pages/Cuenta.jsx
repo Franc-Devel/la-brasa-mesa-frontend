@@ -5,7 +5,7 @@ import Swal from "sweetalert2";
 import { Loader2, LogOut, Save, ShoppingBag, User } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { actualizarPerfilAPI } from "../../helpers/queries";
-import { REGEX_PASSWORD } from "../../helpers/validaciones";
+import { REGEX_NOMBRE, REGEX_PASSWORD } from "../../helpers/validaciones";
 import { SWAL_BISTRO } from "../../helpers/formato";
 
 const Cuenta = () => {
@@ -118,6 +118,8 @@ const Cuenta = () => {
                 required: "El nombre es obligatorio",
                 minLength: { value: 3, message: "Mínimo 3 caracteres" },
                 maxLength: { value: 100, message: "Máximo 100 caracteres" },
+                pattern: { value: REGEX_NOMBRE, message: "Solo se permiten letras y espacios" },
+                validate: (v) => v.trim().length >= 3 || "Mínimo 3 caracteres",
               })}
             />
             {errors.nombre && <p role="alert" className="mt-1 text-xs text-rose-400">{errors.nombre.message}</p>}
