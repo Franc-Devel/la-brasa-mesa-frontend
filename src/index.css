@@ -25,8 +25,25 @@
   --text-muted: #b5a99c;
 }
 
-body {
-  @apply min-h-screen bg-espresso font-sans text-cream antialiased;
+@layer base {
+  body {
+    @apply min-h-screen bg-espresso font-sans text-cream antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 .font-display {
@@ -43,10 +60,10 @@ body {
   }
 
   .btn-ember {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ember px-5 py-2.5 font-semibold text-cream transition hover:bg-ember-hover focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-ember px-5 py-2.5 font-semibold text-cream transition hover:bg-ember-hover focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline-warm {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gold px-5 py-2.5 font-semibold text-gold transition hover:bg-gold hover:text-espresso focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gold px-5 py-2.5 font-semibold text-gold transition hover:bg-gold hover:text-espresso focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
   }
 }

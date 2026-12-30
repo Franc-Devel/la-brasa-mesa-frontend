@@ -13,7 +13,7 @@ Proyecto final de RollingCode School — **Grupo 2**.
 
 ## Tecnologías
 
-React 19, Vite, Tailwind CSS 4, React Router, React Hook Form, SweetAlert2 y Lucide React.
+React 19, TypeScript, Vite, Tailwind CSS 4, React Router, React Hook Form, SweetAlert2 y Lucide React.
 
 ## Instalación
 
@@ -40,9 +40,10 @@ El sitio queda en `http://localhost:5173`.
 | Comando | Qué hace |
 |---|---|
 | `pnpm dev` | Inicia el servidor de desarrollo |
-| `pnpm build` | Genera la versión de producción en `dist` |
+| `pnpm typecheck` | Verifica tipos con `tsc --noEmit` |
+| `pnpm build` | Verifica tipos y genera la versión de producción en `dist` |
 | `pnpm preview` | Muestra localmente la versión de producción |
-| `pnpm lint` | Revisa el código con ESLint |
+| `pnpm lint` | Revisa el código con ESLint + `typescript-eslint` |
 
 ## Rutas
 
@@ -52,18 +53,16 @@ El sitio queda en `http://localhost:5173`.
 | `/login`, `/registro`, `/verificar` | Público |
 | `/cuenta` | Usuario con sesión |
 | `/pago/:id`, `/pago/resultado/:estado` | Cliente |
-| `/administrador`, `/administrador/menus/nuevo`, `/administrador/menus/editar/:id` | Administrador |
+| `/administrador`, `/administrador/menus/crear`, `/administrador/menus/editar/:id` | Administrador |
 
 ## Deploy
 
 El mismo proyecto funciona en Vercel o Netlify:
 
-1. Importar el repositorio y elegir la rama a publicar.
+1. Importar el repositorio y elegir la rama `main`.
 2. Comando de build: `pnpm build`. Carpeta de salida: `dist`.
-3. Cargar `VITE_API_URL` con la URL pública del backend, terminada en `/api`.
+3. Cargar `VITE_API_URL=/api` en Vercel (para conservar cookies HttpOnly en el mismo origen mediante `vercel.json`).
 4. En el backend, agregar la URL del sitio a `CORS_ORIGINS` y `CLIENT_URL`.
-
-En Vercel, `vercel.json` redirige las rutas de React a `index.html` y permite reenviar `/api/*` hacia el backend para conservar cookies en el mismo origen. En Netlify hay que agregar un archivo `public/_redirects` con `/* /index.html 200`.
 
 ### URLs publicadas
 - **Frontend (Vercel):** `https://la-brasa-mesa-dev.vercel.app`
@@ -71,4 +70,4 @@ En Vercel, `vercel.json` redirige las rutas de React a `index.html` y permite re
 
 ## Flujo de trabajo
 
-`main` es producción y `dev` es integración. Cada tarea tiene su rama `feature/C##-descripcion` y entra a `dev` por Pull Request revisado.
+`main` es producción y `dev` es integración. Cada tarea tiene su rama dedicada y entra a `dev` por Pull Request revisado.
